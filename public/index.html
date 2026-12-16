@@ -19,9 +19,9 @@
         <span id="voices"></span>
         <button id="preview" aria-pressed="false" aria-controls="demo-info" aria-describedby="demo-info">▶ Превью</button>
         <aside id="demo-info" role="status" hidden>
-          <b>Never Gonna Give You Up</b>
-          6 партий · Grogolizer<br>Играйте вместе с ним.
-          <progress aria-label="Ход превью" max="20.45" value="0"></progress>
+          <b>После полуночи <small>128 BPM</small></b>
+          Все партии играет Grogolizer.<br>Играйте вместе с ним.
+          <progress aria-label="Ход превью" max="15" value="0"></progress>
         </aside>
       </div>
     </header>
@@ -40,6 +40,10 @@
           <div class="actions">
             <button id="record">● Запись</button>
             <button id="export" popovertarget="downloads">Экспорт</button>
+            <div class="metronome">
+              <button id="metronome" type="button" aria-pressed="false">Метроном</button>
+              <label class="tempo">BPM <input id="metronome-bpm" type="number" min="30" max="300" step="1" value="128" inputmode="numeric"></label>
+            </div>
           </div>
         </div>
         <div class="rack">
@@ -157,8 +161,8 @@
     <script src="audio.js"></script>
     <script src="app.js"></script>
     <script src="presets.js"></script>
-    <script src="transcription.js"></script>
     <script src="preview.js"></script>
+    <script src="metronome.js"></script>
     <script src="lame.min.js"></script>
     <script src="export.js"></script>
   </body>

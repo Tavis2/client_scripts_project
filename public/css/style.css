@@ -941,6 +941,54 @@ button.preset-star[aria-pressed=true]:not(.key) {
 
 .actions:last-child { justify-self: end; }
 
+#studio .actions:last-child {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.metronome, .tempo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tempo {
+  gap: 5px;
+  padding: 0 7px;
+  border: 1px solid #456660;
+  border-radius: 6px;
+  background: linear-gradient(150deg, #1d312e, #0d191a);
+  color: #b4ffdc;
+  box-shadow: inset 0 2px 3px #0005;
+  font: 12px monospace;
+}
+
+.tempo input {
+  appearance: textfield;
+  width: 3.5ch;
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+
+.tempo input::-webkit-inner-spin-button,
+.tempo input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.tempo:focus-within {
+  outline: 2px solid #456660;
+  outline-offset: 2px;
+}
+
+.tempo input:focus-visible { outline: none; }
+
 .demo {
   position: relative;
   justify-content: flex-end;
