@@ -27,9 +27,11 @@ function valid(item) {
 assets['/tables.js'] = 'tables.js'
 assets['/factory.js'] = 'factory.js'
 assets['/capture.js'] = 'capture.js'
+assets['/transcription.js'] = 'transcription.js'
 assets['/preview.js'] = 'preview.js'
 assets['/export.js'] = 'export.js'
 assets['/lame.min.js'] = 'lame.min.js'
+assets['/favicon.png'] = 'favicon.png'
 
 function validPreset(item) {
   if (!item || !item.params || typeof item.params !== 'object') return false
@@ -76,12 +78,15 @@ http.createServer(async (req, res) => {
     if (!publicUrl && req.headers.host !== origin.host) return send(403, null)
     if (Object.hasOwn(assets, req.url)) {
       const file = assets[req.url]
-      const mime = file.endsWith('.html') ? 'text/html' : file.endsWith('.css') ? 'text/css' : 'text/javascript'
-      res.setHeader('Content-Type', mime + '; charset=utf-8')
-            const directory = file === 'index.html' ? '../public' :
+      const mime = file.endsWith('.html') ? 'text/html; charset=utf-8' :
+        file.endsWith('.css') ? 'text/css; charset=utf-8' :
+        file === 'favicon.png' ? 'image/png' : 'text/javascript; charset=utf-8'
+      res.setHeader('Content-Type', mime)
+      const directory = file === 'index.html' || file === 'favicon.png' ? '../public' :
         file === 'style.css' ? '../public/css' :
         file === 'lame.min.js' ? '../public/vendor' : '../public/js'
-      return res.end(readFileSync(join(__dirname, directory, file)))
+      const content = readFileSync(join(__dirname, directory, file))
+      return res.end(content)
     }
 
     const match = req.url.match(/^\/api\/presets(?:\/([a-f0-9-]{36})\/(star|use))?$/)

@@ -126,12 +126,7 @@ factory.onchange = () => {
   const item = factoryPresets[factory.value]
   factory.selectedIndex = 0
   factory.blur()
-  if (!item) return
-  if (hasUnsavedChanges()) {
-    confirmPresetAction(factory, 'Несохранённые изменения будут потеряны. Открыть «' + item.name + '»?', 'Открыть', () => loadPreset(item))
-  } else {
-    loadPreset(item)
-  }
+  if (item) loadPreset(item)
 }
 
 function edit(publish) {

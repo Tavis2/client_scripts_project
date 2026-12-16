@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Grogolizer</title>
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
@@ -14,7 +15,15 @@
         <button data-tab="library">Мои пресеты</button>
         <button data-tab="public">Каталог</button>
       </nav>
-      <span id="voices"></span>
+      <div class="demo">
+        <span id="voices"></span>
+        <button id="preview" aria-pressed="false" aria-controls="demo-info" aria-describedby="demo-info">▶ Превью</button>
+        <aside id="demo-info" role="status" hidden>
+          <b>Never Gonna Give You Up</b>
+          6 партий · Grogolizer<br>Играйте вместе с ним.
+          <progress aria-label="Ход превью" max="20.45" value="0"></progress>
+        </aside>
+      </div>
     </header>
     <main>
       <section id="studio">
@@ -23,18 +32,23 @@
             <small>ПРЕСЕТ</small>
             <h2 id="title">Мягкий свет</h2>
           </div>
-          <select id="factory" aria-label="Готовые пресеты"><option value="">Готовые пресеты</option></select>
-          <button id="reset">Сбросить</button>
-          <button id="publish">Опубликовать</button>
-          <button class="hot" id="save">Сохранить</button>
-          <button id="record">● Запись</button>
-          <button id="preview" aria-pressed="false" title="Бетховен · Симфония № 5 · 15 секунд">▶ Превью</button>
-          <button id="export" popovertarget="downloads">Экспорт</button>
+          <div class="actions">
+            <button id="reset">Сбросить</button>
+            <button id="publish">Опубликовать</button>
+            <button class="hot" id="save">Сохранить</button>
+          </div>
+          <div class="actions">
+            <button id="record">● Запись</button>
+            <button id="export" popovertarget="downloads">Экспорт</button>
+          </div>
         </div>
         <div class="rack">
           <div class="lcd">
-            <div>
-              WT / <select id="table" aria-label="Волновая таблица"></select>
+            <div class="lcd-controls">
+              <label>WT <select id="table" aria-label="Волновая таблица"></select></label>
+              <select id="factory" aria-label="Готовые пресеты">
+                <option value="" selected disabled hidden>Пресеты</option>
+              </select>
               <span id="pos"></span>
             </div>
             <canvas width="820" height="270"></canvas>
@@ -112,7 +126,7 @@
         </label>
         <label>
           Категория
-          <select>
+          <select id="preset-category">
             <option>Пэд</option>
             <option>Бас</option>
             <option>Лид</option>
@@ -143,6 +157,7 @@
     <script src="audio.js"></script>
     <script src="app.js"></script>
     <script src="presets.js"></script>
+    <script src="transcription.js"></script>
     <script src="preview.js"></script>
     <script src="lame.min.js"></script>
     <script src="export.js"></script>
