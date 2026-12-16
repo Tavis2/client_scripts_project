@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Grogolizer</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <strong><i>▥</i> Grogolizer</strong>
+      <nav>
+        <button data-tab="studio">Синтезатор</button>
+        <button data-tab="library">Мои пресеты</button>
+        <button data-tab="public">Каталог</button>
+      </nav>
+      <span id="voices"></span>
+    </header>
+    <main>
+      <section id="studio">
+        <div class="bar">
+          <div>
+            <small>ПРЕСЕТ</small>
+            <h2 id="title">Мягкий свет</h2>
+          </div>
+          <select id="factory" aria-label="Готовые пресеты"><option value="">Готовые пресеты</option></select>
+          <button id="reset">Сбросить</button>
+          <button id="publish">Опубликовать</button>
+          <button class="hot" id="save">Сохранить</button>
+          <button id="record">● Запись</button>
+          <button id="preview" aria-pressed="false" title="Бетховен · Симфония № 5 · 15 секунд">▶ Превью</button>
+          <button id="export" popovertarget="downloads">Экспорт</button>
+        </div>
+        <div class="rack">
+          <div class="lcd">
+            <div>
+              WT / <select id="table" aria-label="Волновая таблица"></select>
+              <span id="pos"></span>
+            </div>
+            <canvas width="820" height="270"></canvas>
+            <div id="note">
+              <span id="pitch">C4 · 261.63 Hz</span>
+              <meter id="level" aria-label="Уровень выхода" min="0" max="1" value="0"></meter>
+            </div>
+          </div>
+          <div class="unit" id="osc">
+            <small>Осциллятор</small>
+          </div>
+          <div class="unit" id="filter">
+            <small>Фильтр / LP</small>
+          </div>
+          <div class="unit" id="master">
+            <small>Выход</small>
+          </div>
+        </div>
+        <div class="mods">
+          <div class="unit" id="env">
+            <small>Огибающая / ADSR</small>
+          </div>
+          <div class="unit" id="lfo">
+            <small>LFO</small>
+          </div>
+          <div class="unit" id="grit">
+            <small>Distortion</small>
+          </div>
+          <div class="unit" id="delay">
+            <small>Эхо</small>
+          </div>
+        </div>
+        <div class="deck">
+          <div class="oct">
+            <small>Октава</small>
+            <button id="minus">−</button>
+            <button id="plus">+</button><output id="octave"></output>
+          </div>
+          <div id="keys">
+          </div>
+        </div>
+      </section>
+      <section id="list" hidden>
+        <div class="bar">
+          <h2 id="heading"></h2>
+          <input placeholder="Поиск по названию" aria-label="Поиск">
+          <select aria-label="Категория">
+            <option>Все категории</option>
+            <option>Пэд</option>
+            <option>Бас</option>
+            <option>Лид</option>
+            <option>Эффект</option>
+          </select>
+          <select aria-label="Сортировка">
+            <option>По звёздам</option>
+            <option>По использованию</option>
+            <option>Сначала новые</option>
+            <option>Сначала старые</option>
+          </select>
+          <select aria-label="Период">
+            <option value="0">За всё время</option>
+            <option value="7">За неделю</option>
+            <option value="30">За месяц</option>
+          </select>
+        </div>
+        <div id="rows">
+        </div>
+      </section>
+    </main>
+    <dialog>
+      <form>
+        <h2></h2>
+        <label>
+          Название<input required maxlength="40" pattern=".*\S.*">
+        </label>
+        <label>
+          Категория
+          <select>
+            <option>Пэд</option>
+            <option>Бас</option>
+            <option>Лид</option>
+            <option>Эффект</option>
+          </select>
+        </label>
+        <p role="alert"></p>
+        <button type="button">Отмена</button> <button class="hot">Готово</button>
+      </form>
+    </dialog>
+    <div id="status" role="status"></div>
+    <div id="preset-confirmation" popover role="dialog" aria-labelledby="confirmation-message">
+      <p id="confirmation-message"></p>
+      <div class="confirmation-actions">
+        <button type="button" class="cancel-action">Отмена</button>
+        <button type="button" class="commit-action">Подтвердить</button>
+      </div>
+    </div>
+    <div id="downloads" popover>
+      <strong>Экспорт</strong>
+      <p id="duration">Нажмите «Запись», сыграйте и остановите запись.</p>
+      <button id="wav" disabled>WAV</button>
+      <button id="mp3" disabled>MP3</button>
+      <button id="embed">Синтезатор · HTML</button>
+    </div>
+    <script src="factory.js"></script>
+    <script src="tables.js"></script>
+    <script src="audio.js"></script>
+    <script src="app.js"></script>
+    <script src="presets.js"></script>
+    <script src="preview.js"></script>
+    <script src="lame.min.js"></script>
+    <script src="export.js"></script>
+  </body>
+</html>
+
